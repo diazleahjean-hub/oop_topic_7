@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.student.Controller"
+      spacing="12" style="-fx-padding: 16;">
+
+    <GridPane hgap="10" vgap="8">
+        <Label text="Name:"       GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+        <TextField fx:id="txtName"   GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+        <Label text="Course:"     GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+        <TextField fx:id="txtCourse" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+        <Label text="Year Level:" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+        <ChoiceBox fx:id="cbYear"    GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+    </GridPane>
+
+    <HBox spacing="8">
+        <Button text="Add"    onAction="#addStudent"/>
+        <Button text="Update" onAction="#updateStudent"/>
+        <Button text="Delete" onAction="#deleteStudent"/>
+        <Button text="Clear"  onAction="#clearFields"/>
+    </HBox>
+
+    <TableView fx:id="table" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colId"     text="ID"/>
+            <TableColumn fx:id="colName"   text="Name"/>
+            <TableColumn fx:id="colCourse" text="Course"/>
+            <TableColumn fx:id="colYear"   text="Year Level"/>
+        </columns>
+    </TableView>
+</VBox>
